@@ -20,7 +20,7 @@ const QUICK = [
 
 const COMMANDS = [
   "help", "whoami", "experience", "projects", "skills", "dsa", "contact",
-  "resume", "power", "hire", "clear", "exit", "open interviewiq", "open vingo",
+  "resume", "power", "hire", "clear", "exit", "open linkvault", "open interviewiq", "open vingo",
 ];
 
 // Friendly words people might type instead of the real command names.
@@ -92,7 +92,7 @@ export default function Terminal({ open, onClose, powerOn }) {
         say("  whoami        who I am, in one line");
         say("  experience    where I've worked");
         say("  projects      what I've built");
-        say("  open vingo    try a project live (or 'open interviewiq')");
+        say("  open linkvault  try a project live (or 'open interviewiq', 'open vingo')");
         say("  skills        the tech I use");
         say("  dsa           my LeetCode stats");
         say("  contact       how to reach me");
@@ -116,7 +116,7 @@ export default function Terminal({ open, onClose, powerOn }) {
         break;
       case "projects":
         projects.forEach((p) => say(`  ${p.name.padEnd(12)} ${p.tagline}`));
-        say("Type 'open interviewiq' or 'open vingo' to try them live.");
+        say("Type 'open linkvault', 'open interviewiq' or 'open vingo' to try them live.");
         break;
       case "skills":
         skills.forEach((g) => say(`  ${g.group.padEnd(10)} ${g.items.join(", ")}`));
@@ -164,9 +164,9 @@ export default function Terminal({ open, onClose, powerOn }) {
           const name = cmd.slice(5);
           const p = projects.find((x) => x.name.toLowerCase() === name);
           if (p) {
-            window.open(p.live || p.code, "_blank", "noopener");
+            window.open(p.demo || p.live || p.code, "_blank", "noopener");
             say(`Opening ${p.name}.`);
-          } else say(`I don't have a project called '${name}'. Try 'open vingo' or 'open interviewiq'.`);
+          } else say(`I don't have a project called '${name}'. Try 'open linkvault', 'open interviewiq' or 'open vingo'.`);
         } else {
           const guess = suggest(cmd);
           say(
