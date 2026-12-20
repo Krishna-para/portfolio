@@ -16,6 +16,12 @@ export default function Hero({ powered, onToggle, onTerminal }) {
           <span className="led led-green" aria-hidden="true" />
           {profile.status}
         </p>
+        {profile.now && (
+          <p className="hero-now">
+            {profile.now.text}{" "}
+            <a href={profile.now.link}>{profile.now.label}</a>
+          </p>
+        )}
         <div className="actions">
           <a className="btn btn-pad" href="#projects">See my projects</a>
           {profile.resume && (

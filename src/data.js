@@ -15,6 +15,8 @@ export const profile = {
   resume: "", // optional: add a resume link later, or leave empty to hide the button
   location: "New Delhi, India",
   photo: "/krishna.webp", // replace public/krishna.webp to change it
+  // A one-line "what's new" under your status. Set to null to hide it.
+  now: { text: "Just shipped LinkVault, a study-link manager you can try without signing up.", link: "#projects", label: "See it" },
 };
 
 export const about = [
@@ -26,7 +28,7 @@ export const stats = [
   { value: "8.55", label: "CGPA at NSUT" },
   { value: "Top 10%", label: "of my EE class" },
   { value: "570+", label: "LeetCode problems solved" },
-  { value: "2", label: "full-stack products shipped" },
+  { value: "3", label: "full-stack products shipped" },
 ];
 
 export const experience = [
@@ -83,9 +85,40 @@ export const leetcode = {
   latestBadge: "100 Days Badge 2026",
 };
 
+// featured: true shows a project full-width at the top.
+// demo: a link that works without signing up (shown as the main button).
+// wake: addresses the page quietly calls on load, so free servers are awake by the time someone clicks.
 export const projects = [
   {
     id: "U3",
+    featured: true,
+    name: "LinkVault",
+    tagline: "Save study links now. Actually finish them later.",
+    images: [
+      { src: "/projects/linkvault-today.webp", label: "Today" },
+      { src: "/projects/linkvault-folder.webp", label: "Smart cards" },
+      { src: "/projects/linkvault-progress.webp", label: "Progress" },
+    ],
+    status: "Live, with a no-sign-up demo",
+    problem:
+      "Students save hundreds of LeetCode problems, videos and articles, then never get back to them. LinkVault files every link, turns it into a smart card, and keeps you finishing them with an Up next queue, reminders, a weekly goal and a streak.",
+    built: [
+      "Paste any link and it fetches the title and preview through an SSRF-safe fetcher, then shows LeetCode, YouTube and GitHub links as smart cards",
+      "Gemini writes a summary and picks the folder and tags, with a fallback model and per-user limits to stay inside the free quota",
+      "Sign in with Google or a 6-digit email code: Firebase tokens verified against Google's public keys, rotating refresh tokens, hashed codes with expiry and attempt limits",
+      "Render's free plan blocks email ports, so codes go out through Brevo's HTTPS API, and sign-up fails fast instead of hanging",
+      "Share folders as public lists and copy other people's lists from Explore",
+      "One-click demo: every visitor gets a private sample account that deletes itself after 24 hours",
+      "100+ automated tests (Jest and Supertest on a real PostgreSQL), installable as a PWA, deployed on Render with a Neon database",
+    ],
+    stack: ["React", "Tailwind", "Express", "PostgreSQL", "Gemini", "Firebase Auth", "Jest", "PWA"],
+    demo: "https://linkvault-ija8.onrender.com/demo",
+    live: "https://linkvault-ija8.onrender.com/",
+    code: "https://github.com/Krishna-para/linkvault",
+    wake: ["https://linkvault-ija8.onrender.com/api/ping"],
+  },
+  {
+    id: "U4",
     name: "InterviewIQ",
     tagline: "AI mock interviews that start from your own resume.",
     // Screenshots live in public/projects. Add or remove entries freely.
@@ -106,9 +139,10 @@ export const projects = [
     stack: ["React", "Redux", "Express", "MongoDB", "Firebase", "OpenRouter", "Razorpay"],
     live: "https://three-interviewiq-client-1lxi.onrender.com/",
     code: "https://github.com/Krishna-para/3.interviewIQ",
+    wake: ["https://three-interviewiq-client-1lxi.onrender.com/", "https://three-interviewiq-1-1pgq.onrender.com/"],
   },
   {
-    id: "U4",
+    id: "U5",
     name: "Vingo",
     tagline: "Food delivery with three apps in one: customer, restaurant and rider.",
     images: [
@@ -128,15 +162,16 @@ export const projects = [
     stack: ["React", "Redux", "Express", "MongoDB", "Socket.io", "Leaflet", "Razorpay"],
     live: "https://vingo-frontend-k9tr.onrender.com/",
     code: "https://github.com/Krishna-para/vingo-food-delivery",
+    wake: ["https://vingo-frontend-k9tr.onrender.com/", "https://vingo-backend-30t0.onrender.com/"],
   },
 ];
 
 export const skills = [
   { group: "Languages", items: ["C++", "JavaScript", "TypeScript"] },
-  { group: "Frontend", items: ["React", "Redux", "Next.js", "HTML", "CSS", "Tailwind CSS"] },
-  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT & OAuth", "Socket.io"] },
-  { group: "Databases", items: ["MongoDB", "SQL", "Firebase"] },
-  { group: "AI", items: ["RAG", "LLM benchmarking", "OpenRouter API"] },
+  { group: "Frontend", items: ["React", "Redux", "Next.js", "Tailwind CSS", "PWA", "HTML", "CSS"] },
+  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT & OAuth", "Socket.io", "Testing (Jest)"] },
+  { group: "Databases", items: ["PostgreSQL", "MongoDB", "SQL", "Firebase"] },
+  { group: "AI", items: ["RAG", "LLM benchmarking", "Gemini API", "OpenRouter API"] },
   { group: "Fundamentals", items: ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"] },
-  { group: "Tools", items: ["Git", "GitHub", "Linux", "Cloudinary", "CST Studio Suite"] },
+  { group: "Tools", items: ["Git", "GitHub", "Docker", "Linux", "Render", "Cloudinary", "CST Studio Suite"] },
 ];
